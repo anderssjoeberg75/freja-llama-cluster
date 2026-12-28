@@ -2,13 +2,26 @@
 Description=llama.cpp embedding server (nomic-embed-text) for HealthChat
 After=network-online.target nvidia-persistenced.service
 Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
-User=root
+User=llama
+Group=llama
+SupplementaryGroups=video render
 ExecStart=/opt/llama/run_embed.sh
-Restart=always
+Restart=on-failure
 RestartSec=5
 LimitNOFILE=65535
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadOnlyPaths=/opt/llama
 
 [Install]
 WantedBy=multi-user.target
