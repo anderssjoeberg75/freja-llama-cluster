@@ -2,14 +2,27 @@
 Description=llama.cpp server with cuBLAS (CUDA) multi‑GPU
 After=network-online.target
 Wants=network-online.target nvidia-persistenced.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
 
 [Service]
-User=root
+User=llama
+Group=llama
+SupplementaryGroups=video render
 Environment=CUDA_VISIBLE_DEVICES=0,1
 ExecStart=/opt/llama/run_server.sh
-Restart=always
+Restart=on-failure
 RestartSec=5
 LimitNOFILE=65535
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadOnlyPaths=/opt/llama
 
 [Install]
 WantedBy=multi-user.target
